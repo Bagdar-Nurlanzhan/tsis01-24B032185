@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" font-family="Arial" font-size="13">
+  <title>Desktop wireframe (low fidelity)</title>
+  <rect x="1" y="1" width="718" height="898" fill="#fff" stroke="#333"/>
+  <rect x="10" y="10" width="700" height="44" fill="#eee" stroke="#333"/>
+  <text x="20" y="38">Logo / name</text><text x="150" y="38">About | Education | Subjects | Activities | Projects | Plans | Contact</text>
+  <rect x="610" y="18" width="28" height="26" fill="#fff" stroke="#333"/><text x="615" y="36">KK</text>
+  <rect x="642" y="18" width="28" height="26" fill="#fff" stroke="#333"/><text x="647" y="36">RU</text>
+  <rect x="674" y="18" width="28" height="26" fill="#fff" stroke="#333"/><text x="679" y="36">EN</text>
+  <rect x="10" y="66" width="700" height="170" fill="#f6f6f6" stroke="#333"/><text x="30" y="110" font-size="20">Nurlanzhan Bagdar</text><text x="30" y="140">Role line - short introduction (intro)</text><text x="30" y="170">Short bio paragraph</text>
+  <rect x="10" y="248" width="700" height="120" fill="#fff" stroke="#333"/><text x="30" y="276" font-size="16">Education</text><text x="30" y="306">KBTU - major - year</text><text x="30" y="334">Previous school</text>
+  <rect x="10" y="380" width="700" height="150" fill="#fff" stroke="#333"/><text x="30" y="408" font-size="16">Subjects</text><text x="30" y="440">Completed (cards in 3 columns)</text><text x="30" y="500">Current</text>
+  <rect x="10" y="542" width="700" height="110" fill="#fff" stroke="#333"/><text x="30" y="570" font-size="16">Activities and achievements</text>
+  <rect x="10" y="664" width="700" height="120" fill="#fff" stroke="#333"/><text x="30" y="692" font-size="16">Projects (cards with GitHub links)</text>
+  <rect x="10" y="796" width="340" height="60" fill="#fff" stroke="#333"/><text x="30" y="830">Plans</text>
+  <rect x="360" y="796" width="350" height="60" fill="#fff" stroke="#333"/><text x="380" y="830">Contact (email, GitHub)</text>
+  <rect x="10" y="864" width="700" height="28" fill="#eee" stroke="#333"/><text x="30" y="883">Privacy statement - footer</text>
+</svg>

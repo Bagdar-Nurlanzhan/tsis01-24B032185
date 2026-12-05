@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Browser
+    HTML["index.html<br/>semantic sections, data-i18n keys,<br/>data-testid, data-section"]
+    CSS["css/style.css<br/>layout, theme, responsive, reduced motion"]
+    CONTENT["js/content.js<br/>texts kk / ru / en"]
+    DATA["js/data.js<br/>projects and subjects (language-neutral)"]
+    APP["js/app.js<br/>language, menu, reveal, email"]
+    LS[("localStorage<br/>language only")]
+  end
+  HOST["InfinityFree htdocs (HTTPS)"]
+  HOST --> HTML
+  HTML --> CSS
+  HTML --> CONTENT
+  HTML --> DATA
+  HTML --> APP
+  APP --> CONTENT
+  APP --> DATA
+  APP --> LS

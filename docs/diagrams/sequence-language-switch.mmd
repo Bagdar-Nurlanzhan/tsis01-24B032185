@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant A as app.js
+  participant C as content.js (dictionaries)
+  V->>B: open site (optional ?lang=kk)
+  B->>A: DOMContentLoaded
+  A->>A: choose language: URL parameter, saved value, browser language, default en
+  A->>C: read texts for the language
+  C-->>A: strings and lists
+  A->>B: set html lang, title, meta description, texts, aria-pressed
+  V->>B: click RU button
+  B->>A: click event
+  A->>C: read ru texts
+  A->>B: update page without reload
+  A->>B: save language in localStorage and update ?lang= in the URL

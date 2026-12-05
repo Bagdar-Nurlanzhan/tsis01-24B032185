@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="900" viewBox="0 0 375 900" font-family="Arial" font-size="13">
+  <title>Mobile wireframe (low fidelity, 375 px)</title>
+  <rect x="1" y="1" width="373" height="898" fill="#fff" stroke="#333"/>
+  <rect x="8" y="8" width="359" height="44" fill="#eee" stroke="#333"/>
+  <text x="16" y="36">Name</text>
+  <rect x="190" y="16" width="26" height="26" fill="#fff" stroke="#333"/><text x="194" y="34">KK</text>
+  <rect x="220" y="16" width="26" height="26" fill="#fff" stroke="#333"/><text x="224" y="34">RU</text>
+  <rect x="250" y="16" width="26" height="26" fill="#fff" stroke="#333"/><text x="254" y="34">EN</text>
+  <rect x="300" y="16" width="58" height="26" fill="#fff" stroke="#333"/><text x="308" y="34">Menu</text>
+  <rect x="200" y="56" width="160" height="150" fill="#f6f6f6" stroke="#333" stroke-dasharray="4"/><text x="212" y="84">Open menu:</text><text x="212" y="106">About</text><text x="212" y="126">Education</text><text x="212" y="146">Subjects ...</text>
+  <rect x="8" y="216" width="359" height="140" fill="#f6f6f6" stroke="#333"/><text x="20" y="250" font-size="18">Nurlanzhan Bagdar</text><text x="20" y="280">Role line and bio</text>
+  <rect x="8" y="366" width="359" height="90" fill="#fff" stroke="#333"/><text x="20" y="396">Education</text>
+  <rect x="8" y="466" width="359" height="130" fill="#fff" stroke="#333"/><text x="20" y="496">Subjects (1 column)</text>
+  <rect x="8" y="606" width="359" height="90" fill="#fff" stroke="#333"/><text x="20" y="636">Activities</text>
+  <rect x="8" y="706" width="359" height="90" fill="#fff" stroke="#333"/><text x="20" y="736">Projects</text>
+  <rect x="8" y="806" width="359" height="40" fill="#fff" stroke="#333"/><text x="20" y="831">Plans - Contact</text>
+  <rect x="8" y="856" width="359" height="34" fill="#eee" stroke="#333"/><text x="20" y="878">Privacy</text>
+</svg>
