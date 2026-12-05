@@ -279,8 +279,8 @@ T('AC-03', 'language', 'Compare the three dictionaries key by key', 'Same keys, 
   const kkOnly = /[әғқңөұүһ]/i; ok(kkOnly.test(Object.values(DICT.kk).join(' ')), 'kk has no Kazakh letters'); ok(!kkOnly.test(Object.entries(DICT.ru).filter(([k]) => !k.startsWith('lang.')).map(([, v]) => v).join(' ')), 'ru contains Kazakh-only letters')
   return `${Object.keys(en).length} keys in each language; no untranslated values; Kazakh-only letters only in kk`
 })
-T('AC-07', 'content', 'Compare every rendered subject card with the dictionary; check duplicates', 'Each card has its own title; known overlap is documented', async () => {
-  const dup = DATA.completedSubjects.filter((x) => DATA.currentSubjects.includes(x)); eq(dup.sort().join(), 'cyber,uiux', 'subjects in both lists (documented exception, to be confirmed by the student)')
+T('AC-07', 'content', 'Compare every rendered subject card with the dictionary; check duplicates', 'Each card has its own title; no subject is both completed and current', async () => {
+  const dup = DATA.completedSubjects.filter((x) => DATA.currentSubjects.includes(x)); eq(dup.join(), '', 'subjects listed as both completed and current')
   for (const l of LANGS) {
     const p = await open(); await p.goto(BASE + '?lang=' + l)
     const titles = await p.locator('#subjects-completed h4').allInnerTexts(); eq(titles.join('|'), DATA.completedSubjects.map((k) => DICT[l]['subject.' + k + '.name']).join('|'), l + ' completed titles')

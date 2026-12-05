@@ -23,5 +23,5 @@ Context engineering instead of a vague prompt: each agent got the repository pat
 | R-12 | Test suite weaknesses (G-01 dictionary parity and tautologies, G-02 duplicate subjects, G-03 language priority and invalid values, G-05 exact link pattern, G-06 whole-page privacy scan, G-08 missing scripts) | accepted | The suite now has 33 checks including these cases | commit 00de7c8, `docs/evidence/automated/run-tests.mjs`, tests T-27 to T-33 |
 
 ## Notes on verification
-- Duplicate subjects (G-02 / F-05): `uiux` and `cyber` are in both the completed and the current lists, exactly as the student supplied them. I kept the data and documented it as a limitation; the student must confirm it.
+- Duplicate subjects (G-02 / F-05): `uiux` and `cyber` were in both lists as first supplied. The student confirmed on 5 December 2026 that she is taking them now, so they were removed from the completed list (11 completed subjects remain); test T-28 now asserts there is no overlap.
 - Agents also made small errors: for example the translation reviewer judged Russian wording against a text that I had shortened (R-08), and the first generated page hid sections until scrolled (see `docs/04_testing.md`, defect D-1).
