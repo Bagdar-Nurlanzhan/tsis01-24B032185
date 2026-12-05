@@ -1,0 +1,11 @@
+first status 200 | final url https://24b032185.freedev.app/no-such-page.html?i=1&lang=en | h1: Page not found
+200 /no-such-page.html text/html
+200 /aes.js application/javascript
+404 /no-such-page.html?i=1 text/html; charset=UTF-8
+200 /css/style.css text/css
+200 /js/data.js application/javascript
+200 /js/content.js application/javascript
+200 /js/app.js application/javascript
+200 /favicon.svg image/svg+xml
+second status (cookie set) 404 Page not found
+index headers via browser context: {"ct":"text/html; charset=UTF-8","server":"openresty"}

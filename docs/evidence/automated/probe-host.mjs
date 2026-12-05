@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core'
+const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' })
+const p = await (await b.newContext({ locale: 'en-US' })).newPage()
+const log = []; p.on('response', (r) => { if (r.url().includes('freedev.app')) log.push(r.status() + ' ' + r.url().replace('https://24b032185.freedev.app', '') + ' ' + (r.headers()['content-type'] || '')) })
+const r = await p.goto('https://24b032185.freedev.app/no-such-page.html'); await p.waitForTimeout(3000)
+console.log('first status', r.status(), '| final url', p.url(), '| h1:', await p.locator('h1').first().innerText().catch(() => '(none)'))
+console.log(log.join('\n'))
+const r2 = await p.goto('https://24b032185.freedev.app/another-missing.html'); console.log('second status (cookie set)', r2.status(), await p.locator('h1').first().innerText().catch(() => '(none)'))
+const h = await (await p.request.get('https://24b032185.freedev.app/')).headers(); console.log('index headers via browser context:', JSON.stringify({ ct: h['content-type'], server: h['server'], hsts: h['strict-transport-security'] }))
+await b.close()

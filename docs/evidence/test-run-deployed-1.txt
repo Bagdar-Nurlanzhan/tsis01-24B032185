@@ -1,0 +1,36 @@
+T-01 PASS [AC-01] Open home, click RU button -> all texts match the ru dictionary; html lang=ru
+T-02 PASS [AC-03] Open home, click KK button -> all texts match the kk dictionary; html lang=kk
+T-03 PASS [AC-05] Open home, click EN button -> all texts match the en dictionary; html lang=en
+T-04 PASS [AC-02] Select RU, open the site again without a parameter -> RU kept after reopening and reload
+T-05 PASS [AC-04] Open KK and inspect Kazakh letters -> all eight letters shown; charset UTF-8; no U+FFFD
+T-06 PASS [AC-06] Open the education section in each language -> university, major and school present in kk, ru and en
+T-07 PASS [AC-07] Count completed subjects in each language -> completed subjects: 11, 11, 11 (all with descriptions)
+T-08 PASS [AC-08] Check every project link and request it -> 6 links checked, all HTTP 200
+T-09 PASS [AC-09] Fetch every site file and load all languages recording requests -> no http:// strings; no requests to other origins
+T-10 PASS [AC-10] At 375 px press the menu button -> menu opened; aria-expanded true; scrollWidth 375
+T-11 PASS [AC-11] At 375 px open the menu and choose Projects -> menu closed; Projects section scrolled into view
+T-12 PASS [AC-12] Read the contact section -> email and GitHub link only; email is not in the static HTML
+T-13 PASS [AC-13] Open the privacy section in each language -> privacy text matches the dictionary in kk, ru and en
+T-14 PASS [AC-14] Press Tab, follow the skip link, run axe-core in each language and on mobile -> skip link and focus ok; axe-core kk/1280px: 0 violations (0 serious); ru/1280px: 0 violations (0 serious); en/1280px: 0 violations (0 serious); en/375px: 0 violations (0 serious)
+T-15 PASS [AC-15] Click each language button and read aria-pressed -> aria-pressed follows the selected language
+T-16 PASS [-] Open /?lang=kk directly -> parameter read and updated
+T-17 PASS [-] At 375 px load every language and measure element widths -> scrollWidth 375, 375, 375 (375 px screens)
+T-18 PASS [-] Read title, meta description and html lang in each language -> three distinct titles and descriptions
+T-19 PASS [-] Open the site with browser language kk-KZ, ru-RU and fr-FR -> kk-KZ->kk, ru-RU->ru, fr-FR->en
+T-20 FAIL [-] Open a page that does not exist -> status 200
+T-21 PASS [-] Block localStorage and switch language -> language switch works without storage, no uncaught errors
+T-22 FAIL [-] Disable JavaScript and open the page -> locator.innerText: Timeout 30000ms exceeded.
+T-23 PASS [-] Load the home page and sum transferred bytes -> 67 KB transferred; no console errors
+T-24 PASS [AC-11] At 375 px open the menu with the keyboard, choose Education with Enter -> focus on #education after the menu closes
+T-25 FAIL [-] Read the Content-Security-Policy meta tag of both pages and load them -> CSP missing in index
+T-26 PASS [-] Emulate prefers-reduced-motion and scroll -> no transform or transition on sections
+T-27 PASS [AC-03] Compare the three dictionaries key by key -> 104 keys in each language; no untranslated values; Kazakh-only letters only in kk
+T-28 PASS [AC-07] Compare every rendered subject card with the dictionary; check duplicates -> all cards match the dictionary in order; titles unique inside each list; overlap uiux,cyber is the student's own data
+T-29 FAIL [AC-02] Check priority URL > stored value > browser language, invalid values, hash -> hash lost: https://24b032185.freedev.app/?i=1&lang=kk
+T-30 PASS [AC-08] Match every external href against the exact pattern -> 6 external links match the exact pattern; labels localised
+T-31 FAIL [AC-12] Scan all pages and dictionaries for phone, address, grade and ID patterns; check cookies and storage -> cookies: expected "" but got "__test=2434cbd1630d62bf48a857742c5d49d4"
+T-32 PASS [-] Block content.js and data.js from loading -> no uncaught errors when a script is missing; fallback text visible
+T-33 PASS [-] Search the source for dangerous DOM and script patterns -> no innerHTML/eval/document.write; no inline handlers; no foreign scripts
+T-34 FAIL [-] Open the public URL over HTTPS and read response headers -> content-type: text/html
+
+28/34 passed (deployed, https://24b032185.freedev.app/)

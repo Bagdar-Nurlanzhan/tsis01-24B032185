@@ -63,8 +63,13 @@ async function open(opts = {}) {
   page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== ORIGIN && !u.protocol.startsWith('data')) page.foreign.push(r.url()) })
   page.on('response', async (r) => { try { page.sizes += (await r.body()).length } catch { /* redirect or aborted */ } })
   page.ctx = ctx
+  if (mode === 'deployed' && opts.js !== false) await page.goto(BASE) // the free host runs a JavaScript check once per browser; this sets its cookie
   return page
 }
+let hostPage
+async function viaBrowser(fn, arg) { if (mode !== 'deployed') return null; hostPage ||= await open(); return hostPage.evaluate(fn, arg) }
+const getText = async (rel) => (mode === 'deployed' ? viaBrowser((u) => fetch(u).then((r) => r.text()), BASE + rel) : (await fetch(BASE + rel)).text())
+const getHead = async (rel) => (mode === 'deployed' ? viaBrowser((u) => fetch(u).then((r) => ({ status: r.status, ct: r.headers.get('content-type') })), BASE + rel) : (async () => { const r = await fetch(BASE + rel); return { status: r.status, ct: r.headers.get('content-type') } })())
 const close = (p) => p.ctx.close()
 const visibleTextOf = (p, sel) => p.locator(sel).innerText()
 const eq = (a, b, msg) => { if (a !== b) throw new Error(`${msg}: expected "${b}" but got "${a}"`) }
@@ -142,7 +147,7 @@ T('AC-08', 'links', 'Check every project link and request it', 'https GitHub URL
 })
 T('AC-09', 'security', 'Fetch every site file and load all languages recording requests', 'No http:// links or assets, no other origins', async () => {
   for (const f of ['index.html', '404.html', 'css/style.css', 'js/app.js', 'js/content.js', 'js/data.js']) {
-    const t = await (await fetch(BASE + f)).text(); ok(!/http:\/\//i.test(t.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'http:// found in ' + f)
+    const t = await getText(f); ok(!/http:\/\//i.test(t.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'http:// found in ' + f)
   }
   if (mode === 'deployed') ok(BASE.startsWith('https://'), 'site is not served over HTTPS')
   for (const l of LANGS) { const p = await open(); await p.goto(BASE + '?lang=' + l); ok(p.foreign.length === 0, 'foreign requests: ' + p.foreign.join(', ')); await close(p) }
@@ -169,7 +174,7 @@ T('AC-12', 'privacy', 'Read the contact section', 'Email and GitHub only; no pho
     const p = await open(); await p.goto(BASE + '?lang=' + l); const t = await visibleTextOf(p, '#contact')
     ok(t.includes(`${DATA.email.user}@${DATA.email.domain}`), l + ': email missing')
     ok(!/\+?\d[\d\s().-]{8,}\d/.test(t), l + ': phone-like number'); ok(!/(street|avenue|ул\.|улица|көше|проспект|дом\s?\d)/i.test(t), l + ': address-like text')
-    const html = await (await fetch(BASE)).text(); ok(!html.includes(`${DATA.email.user}@${DATA.email.domain}`), 'email written in plain HTML')
+    const html = await getText(''); ok(!html.includes(`${DATA.email.user}@${DATA.email.domain}`), 'email written in plain HTML')
     await close(p)
   }
   return 'email and GitHub link only; email is not in the static HTML'
@@ -238,7 +243,9 @@ T('', 'error handling', 'Block localStorage and switch language', 'Site still wo
   ok(!p.errors.some((e) => /blocked/.test(e)), 'uncaught storage error'); await close(p); return 'language switch works without storage, no uncaught errors'
 })
 T('', 'error handling', 'Disable JavaScript and open the page', 'Main English text is still readable', async () => {
-  const p = await open({ js: false }); await p.goto(BASE); const t = await visibleTextOf(p, 'main')
+  const p = await open({ js: false }); await p.goto(BASE)
+  if (mode === 'deployed' && /requires Javascript|aes\.js/i.test(await p.content())) throw new Error('the host shows its JavaScript browser check instead of the page when JavaScript is off (hosting limitation)')
+  const t = await visibleTextOf(p, 'main')
   ok(t.includes('KBTU') && t.includes('Third year'), 'fallback text missing'); await close(p)
   return 'English fallback shown (subject and project lists need JavaScript: known limitation)'
 })
@@ -254,7 +261,7 @@ T('AC-11', 'accessibility', 'At 375 px open the menu with the keyboard, choose E
 })
 T('', 'security', 'Read the Content-Security-Policy meta tag of both pages and load them', 'Policy present, no violations reported', async () => {
   for (const f of ['', '404.html']) {
-    const html = await (await fetch(BASE + f)).text(); ok(/Content-Security-Policy[^>]+script-src 'self'/.test(html), 'CSP missing in ' + (f || 'index'))
+    const html = await getText(f); ok(/Content-Security-Policy[^>]+script-src 'self'/.test(html), 'CSP missing in ' + (f || 'index'))
   }
   const p = await open(); await p.goto(BASE + '?lang=ru'); await p.click('[data-testid="lang-kk"]'); ok(p.errors.length === 0, 'console/CSP errors: ' + p.errors.join(' | ')); await close(p)
   return 'CSP present on both pages; no violations while switching languages'
@@ -309,7 +316,7 @@ T('AC-12', 'privacy', 'Scan all pages and dictionaries for phone, address, grade
   const texts = Object.values(DICT).flatMap((d) => Object.values(d)).concat([JSON.stringify(DATA.projects)])
   for (const t of texts) for (const re of bad) ok(!re.test(t), `pattern ${re} in "${t.slice(0, 40)}"`)
   const p = await open(); await p.goto(BASE); for (const l of LANGS) await p.click(`[data-testid="lang-${l}"]`)
-  eq(await p.evaluate(() => document.cookie), '', 'cookies'); eq(await p.evaluate(() => Object.keys(localStorage).join()), 'lang', 'localStorage keys')
+  eq(await p.evaluate(() => document.cookie.split('; ').filter((c) => c && !c.startsWith('__test=')).join('; ')), '', 'cookies set by the site (the free host adds its own __test cookie for its bot check)'); eq(await p.evaluate(() => Object.keys(localStorage).join()), 'lang', 'localStorage keys')
   eq(await p.locator('a[href^="mailto:"]').count(), 1, 'mailto links'); eq(await p.locator('a[href^="tel:"]').count(), 0, 'tel links')
   eq(await p.locator('form, input, iframe, object, img').count(), 0, 'forms/inputs/frames/images'); await close(p)
   const files = fs.readdirSync(SRC, { recursive: true }).filter((f) => fs.statSync(path.join(SRC, f)).isFile()); ok(files.every((f) => /\.(html|css|js|svg)$|(^|[\\/])\.htaccess$/.test(f)), 'unexpected file in src: ' + files.join(','))
@@ -330,8 +337,9 @@ T('', 'security', 'Search the source for dangerous DOM and script patterns', 'No
 })
 if (mode === 'deployed') {
   T('', 'deployed', 'Open the public URL over HTTPS and read response headers', 'HTTPS URL, 200 OK, charset utf-8', async () => {
-    ok(BASE.startsWith('https://'), 'not https'); const r = await fetch(BASE); eq(r.status, 200, 'status'); ok(/utf-8/i.test(r.headers.get('content-type') || ''), 'content-type: ' + r.headers.get('content-type'))
-    return `HTTP ${r.status}; content-type ${r.headers.get('content-type')}`
+    ok(BASE.startsWith('https://'), 'not https'); const r = await getHead(''); eq(r.status, 200, 'status'); ok(/utf-8/i.test(r.ct || ''), 'content-type: ' + r.ct)
+    const hh = await getHead('favicon.svg'); eq(hh.status, 200, 'favicon status'); const hc = await getHead('css/style.css'); eq(hc.status, 200, 'css status')
+    return `HTTP ${r.status}; content-type ${r.ct}; favicon and CSS HTTP 200`
   })
 }
 
@@ -342,6 +350,7 @@ for (const [i, t] of tests.entries()) {
   results.push({ test_id: id, ac_id: t.ac, category: t.category, steps: t.steps, expected: t.expected, actual, result, date: today, mode, base: BASE })
   console.log(`${id} ${result} [${t.ac || '-'}] ${t.steps} -> ${actual}`)
 }
+if (hostPage) await close(hostPage)
 await browser.close(); if (server) server.close()
 fs.writeFileSync(path.resolve(here, `../test-results-${mode}.json`), JSON.stringify(results, null, 2))
 const failed = results.filter((r) => r.result === 'FAIL').length
