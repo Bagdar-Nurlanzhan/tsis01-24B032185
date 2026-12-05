@@ -1,6 +1,8 @@
+(Exact prompt as sent to Claude Code; only the local folder path is replaced by <repo> to hide the Windows user name.)
+
 Task: generate the FIRST VERSION of a static personal website (HTML, CSS, JavaScript, no frameworks, no build step, no external requests, no libraries, no fonts from the internet).
 
-Repository: C:/Users/tursy/AppData/Roaming/Claude/scratch-workspaces/40f0eaad-e5eb-426a-a7cc-9e0b8047835b/c14d103e-1d5c-4ac5-96a8-656a77e44b50/scratch-2026-11-05-1b9641/p15/repo
+Repository: <repo>
 READ FIRST: docs/01_requirements.md, docs/requirements.csv, docs/03_design.md, docs/diagrams/*.mmd, src/js/content.js, src/js/data.js.
 WRITE ONLY these four files (create folders as needed), nothing else, and do not edit any existing file:
   docs/evidence/first-output/index.html
