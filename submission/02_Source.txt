@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/Bagdar-Nurlanzhan/tsis01-24B032185
+Vibe platform project: https://github.com/Bagdar-Nurlanzhan/tsis01-24B032185 (Claude Code, Anthropic; the project lives in this repository)

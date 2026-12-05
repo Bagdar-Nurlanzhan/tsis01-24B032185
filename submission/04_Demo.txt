@@ -1,4 +1,4 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+URL: https://24b032185.freedev.app/
+Commit: v1.0 (full 40-character SHA: see the submission form and `git rev-parse v1.0`)
+Test credentials: not required (no login)
+Known limitations: the free host shows its own JavaScript browser check first, so visitors with JavaScript turned off cannot read the site; subject and project lists are drawn by JavaScript; no custom security headers on the free host (Content-Security-Policy is a meta tag); automated tests ran in Chromium (Edge) only; Kazakh and English texts began as AI drafts and need a native reader's review.

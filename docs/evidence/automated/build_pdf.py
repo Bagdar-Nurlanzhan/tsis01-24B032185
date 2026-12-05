@@ -113,6 +113,8 @@ def md_blocks(path, base):
 
 def csv_blocks(path, widths=None):
     rows = list(csv.reader(open(path, encoding='utf-8', newline='')))
+    if widths:
+        k = 17 * cm / (sum(widths) * cm); widths = [w * cm * k for w in widths]
     return [table(rows, widths), Spacer(1, 6)]
 
 

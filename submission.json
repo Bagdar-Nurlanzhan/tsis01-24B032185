@@ -2,7 +2,7 @@
   "student_id": "24B032185",
   "full_name": "Nurlanzhan Bagdar",
   "group": "Thu, 14 - 17",
-  "site_url": "https://",
+  "site_url": "https://24b032185.freedev.app/",
   "repo_url": "https://github.com/Bagdar-Nurlanzhan/tsis01-24B032185",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code",
@@ -13,5 +13,11 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "The free host shows its own JavaScript browser check first, so visitors with JavaScript turned off cannot read the site",
+    "Subject and project lists are drawn by JavaScript",
+    "No custom security headers on the free host; the Content-Security-Policy is a meta tag",
+    "Automated tests ran in Chromium (Edge) only",
+    "Kazakh and English texts began as AI drafts and need a native reader's review"
+  ]
 }
