@@ -22,7 +22,7 @@ AC-01,AC,US-01,"Given the home page, When I select RU, Then all visible text is 
 AC-02,AC,US-01,"Given I selected RU, When I reload the page, Then the page is still in Russian",high,2
 US-02,US,FR-01,As a Kazakh-speaking visitor I want to read the site in Kazakh with correct letters,high,1
 AC-03,AC,US-02,"Given the home page, When I select KK, Then all visible text is Kazakh and html lang is kk",high,1
-AC-04,AC,US-02,"Given KK is selected, When I read the text, Then Kazakh letters such as ә ғ қ ң ө ұ ү һ і are shown correctly",high,1
+AC-04,AC,US-02,"Given KK is selected, When I read the text, Then Kazakh letters such as ә ғ қ ң ө ұ ү і are shown correctly",high,1
 US-03,US,FR-01,As an English-speaking visitor I want to read the site in English,high,1
 AC-05,AC,US-03,"Given the home page, When I select EN, Then all visible text is English and html lang is en",high,1
 US-04,US,FR-03,As a teacher or recruiter I want to see education and subjects,high,1

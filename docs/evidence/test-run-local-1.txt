@@ -1,0 +1,25 @@
+T-01 PASS [AC-01] Open home, click RU button -> all texts match the ru dictionary; html lang=ru
+T-02 PASS [AC-03] Open home, click KK button -> all texts match the kk dictionary; html lang=kk
+T-03 PASS [AC-05] Open home, click EN button -> all texts match the en dictionary; html lang=en
+T-04 PASS [AC-02] Select RU, open the site again without a parameter -> RU kept after reopening and reload
+T-05 PASS [AC-04] Open KK and inspect Kazakh letters -> all eight letters shown; charset UTF-8; no U+FFFD
+T-06 PASS [AC-06] Open the education section in each language -> university, major and school present in kk, ru and en
+T-07 PASS [AC-07] Count completed subjects in each language -> completed subjects: 13, 13, 13 (all with descriptions)
+T-08 PASS [AC-08] Check every project link and request it -> 6 links checked, all HTTP 200
+T-09 PASS [AC-09] Fetch every site file and load all languages recording requests -> no http:// strings; no requests to other origins
+T-10 PASS [AC-10] At 375 px press the menu button -> menu opened; aria-expanded true; scrollWidth 375
+T-11 PASS [AC-11] At 375 px open the menu and choose Projects -> menu closed; Projects section scrolled into view
+T-12 PASS [AC-12] Read the contact section -> email and GitHub link only; email is not in the static HTML
+T-13 PASS [AC-13] Open the privacy section in each language -> privacy text matches the dictionary in kk, ru and en
+T-14 PASS [AC-14] Press Tab, follow the skip link, run axe-core in each language and on mobile -> skip link and focus ok; axe-core kk/1280px: 0 violations (0 serious); ru/1280px: 0 violations (0 serious); en/1280px: 0 violations (0 serious); en/375px: 0 violations (0 serious)
+T-15 PASS [AC-15] Click each language button and read aria-pressed -> aria-pressed follows the selected language
+T-16 PASS [-] Open /?lang=kk directly -> parameter read and updated
+T-17 FAIL [-] At 375 px load every language and measure element widths -> kk: scrollWidth 375, wide: g.[object SVGAnimatedString],path.[object SVGAnimatedString],path.[object SVGAnimatedString],path.[object SVGAnimatedString]
+T-18 PASS [-] Read title, meta description and html lang in each language -> three distinct titles and descriptions
+T-19 FAIL [-] Open a page that does not exist -> 404 heading: expected "Page not found" but got "Страница не найдена"
+T-20 PASS [-] Block localStorage and switch language -> language switch works without storage, no uncaught errors
+T-21 PASS [-] Disable JavaScript and open the page -> English fallback shown (subject and project lists need JavaScript: known limitation)
+T-22 PASS [-] Load the home page and sum transferred bytes -> 8 KB transferred; no console errors
+T-23 PASS [-] Emulate prefers-reduced-motion and scroll -> no transform or transition on sections
+
+21/23 passed (local, http://127.0.0.1:43248/)
