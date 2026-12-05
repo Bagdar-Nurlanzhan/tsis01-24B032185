@@ -43,7 +43,7 @@ No photograph or information about another person is published on the website. A
 |------|------------|------------|
 | Oversharing | Medium: the email and school name are public | Student chose them; no phone, address, grades, ID on the site; privacy statement |
 | Copyright | Low | No third-party images, fonts or code are shipped |
-| False claims | Medium: AI may embellish | Only supplied facts; olympiads described as participation; projects described from their READMEs; AI-assisted projects are labelled as such; `known_limitations` lists what is unverified |
+| False claims | Medium: AI may embellish | Only supplied facts; olympiads described as participation; projects described from their READMEs; the student confirms she made all listed projects herself, using an AI assistant only as a helper (the AI workflow for this website is documented in `ai/` and `LICENSES.md`); `known_limitations` lists what is unverified |
 | Bias in generated text | Medium: AI translation to Kazakh may use unnatural or gendered forms | Neutral Kazakh forms; AI review of Kazakh; the student must review every language |
 | Account security | Medium | GitHub and InfinityFree use unique passwords and 2-step verification where available; no credentials, tokens or logins in the repository or history; secret scan before release |
 
