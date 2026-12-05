@@ -29,6 +29,7 @@ ST = {
     'b': ParagraphStyle('b', fontName='A', fontSize=9, leading=12, leftIndent=12, bulletIndent=2, spaceAfter=2),
     'c': ParagraphStyle('c', fontName='A', fontSize=7.2, leading=8.8),
     'cap': ParagraphStyle('cap', fontName='AI', fontSize=7.8, alignment=1, textColor=colors.HexColor('#555555'), spaceAfter=6),
+    'codew': ParagraphStyle('codew', fontName='A', fontSize=7.3, leading=9, backColor=colors.HexColor('#F2F2F2'), leftIndent=3, rightIndent=3),
     'code': ParagraphStyle('code', fontName='M', fontSize=7, leading=8.6, backColor=colors.HexColor('#F2F2F2'), spaceAfter=5),
 }
 
@@ -61,6 +62,17 @@ def table(rows, widths=None):
                            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#E6E6E6')), ('LEFTPADDING', (0, 0), (-1, -1), 3),
                            ('RIGHTPADDING', (0, 0), (-1, -1), 3), ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 2)]))
     return t
+
+
+def wrapped_code(lines):
+    # fenced text is kept verbatim but long lines wrap; Arial is used so Cyrillic and Kazakh letters render
+    out = []
+    for ln in lines:
+        t = html.escape(ln.expandtabs(4), quote=False)
+        t = re.sub(r'^( +)', lambda m: '&nbsp;' * len(m.group(1)), t) or '&nbsp;'
+        out.append(Paragraph(t, ST['codew']))
+    out.append(Spacer(1, 5))
+    return out
 
 
 def md_blocks(path, base):
