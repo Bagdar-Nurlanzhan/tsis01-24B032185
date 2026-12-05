@@ -87,11 +87,9 @@
     if (!list) return;
     list.replaceChildren();
     (keys || []).forEach(function (key) {
-      var raw = t('subject.' + key);
-      if (raw === null) return;
-      var cut = raw.indexOf('|');
-      var title = cut === -1 ? raw : raw.slice(0, cut);
-      var desc = cut === -1 ? '' : raw.slice(cut + 1);
+      var title = t('subject.' + key + '.name');
+      if (title === null) return;
+      var desc = t('subject.' + key + '.desc');
       var li = el('li', 'card');
       li.appendChild(el('h4', null, title));
       if (desc) li.appendChild(el('p', null, desc));
@@ -188,7 +186,16 @@
       setOpen(btn.getAttribute('aria-expanded') !== 'true');
     });
     nav.addEventListener('click', function (ev) {
-      if (ev.target.closest && ev.target.closest('a')) setOpen(false);
+      var link = ev.target.closest && ev.target.closest('a');
+      if (!link) return;
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      setOpen(false);
+      if (!wasOpen) return;
+      var target = doc.getElementById((link.getAttribute('href') || '').slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
     });
     doc.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {

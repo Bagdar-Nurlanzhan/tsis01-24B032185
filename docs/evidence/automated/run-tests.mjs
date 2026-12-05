@@ -52,7 +52,7 @@ const results = []
 const today = new Date().toISOString().slice(0, 10)
 
 async function open(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: opts.width || 1280, height: opts.height || 900 }, reducedMotion: opts.reducedMotion, locale: opts.locale || 'en-US', javaScriptEnabled: opts.js !== false })
+  const ctx = await browser.newContext({ viewport: { width: opts.width || 1280, height: opts.height || 900 }, reducedMotion: opts.reducedMotion, locale: opts.locale || 'en-US', javaScriptEnabled: opts.js !== false, bypassCSP: !!opts.bypassCSP })
   if (opts.blockStorage) await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } }) })
   const page = await ctx.newPage()
   page.errors = []
@@ -80,7 +80,7 @@ async function textMatchesDictionary(page, lang) {
   eq(await page.getAttribute('html', 'lang'), lang, 'html lang')
   // lists rendered by JavaScript
   const subjects = await page.locator('#subjects-completed li h4').allInnerTexts()
-  eq(subjects[0], DICT[lang]['subject.stats'].split('|')[0], 'first subject')
+  eq(subjects[0], DICT[lang]['subject.stats.name'], 'first subject')
 }
 
 const tests = []
@@ -186,7 +186,7 @@ T('AC-14', 'accessibility', 'Press Tab, follow the skip link, run axe-core in ea
   const imgs = await p.$$eval('img', (is) => is.filter((i) => !i.hasAttribute('alt')).length); eq(imgs, 0, 'images without alt'); await close(p)
   let summary = []
   for (const [l, w] of [['kk', 1280], ['ru', 1280], ['en', 1280], ['en', 375]]) {
-    const q = await open({ width: w }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE })
+    const q = await open({ width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE })
     const r = await q.evaluate(() => axe.run(document, { resultTypes: ['violations'] }))
     const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)); ok(bad.length === 0, `${l}/${w}: ` + bad.map((v) => v.id).join(','))
     summary.push(`${l}/${w}px: ${r.violations.length} violations (0 serious)`); await close(q)
@@ -247,10 +247,86 @@ T('', 'performance', 'Load the home page and sum transferred bytes', 'Under 300 
   ok(p.sizes < 300 * 1024, 'bytes ' + p.sizes); ok(p.errors.length === 0, 'console errors: ' + p.errors.join(' | ')); ok(p.foreign.length === 0, 'foreign requests')
   const kb = Math.round(p.sizes / 1024); await close(p); return `${kb} KB transferred; no console errors`
 })
+T('AC-11', 'accessibility', 'At 375 px open the menu with the keyboard, choose Education with Enter', 'Focus moves to the chosen section (not lost)', async () => {
+  const p = await open({ width: 375, height: 800 }); await p.goto(BASE + '?lang=en'); await p.focus('[data-testid="menu"]'); await p.keyboard.press('Enter')
+  await p.focus('#site-nav a[href="#education"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(400)
+  eq(await p.evaluate(() => document.activeElement.id), 'education', 'focused element'); await close(p); return 'focus on #education after the menu closes'
+})
+T('', 'security', 'Read the Content-Security-Policy meta tag of both pages and load them', 'Policy present, no violations reported', async () => {
+  for (const f of ['', '404.html']) {
+    const html = await (await fetch(BASE + f)).text(); ok(/Content-Security-Policy[^>]+script-src 'self'/.test(html), 'CSP missing in ' + (f || 'index'))
+  }
+  const p = await open(); await p.goto(BASE + '?lang=ru'); await p.click('[data-testid="lang-kk"]'); ok(p.errors.length === 0, 'console/CSP errors: ' + p.errors.join(' | ')); await close(p)
+  return 'CSP present on both pages; no violations while switching languages'
+})
 T('', 'accessibility', 'Emulate prefers-reduced-motion and scroll', 'Sections are not animated', async () => {
   const p = await open({ reducedMotion: 'reduce' }); await p.goto(BASE)
   const tr = await p.evaluate(() => [...document.querySelectorAll('.reveal')].map((e) => getComputedStyle(e).transform + getComputedStyle(e).transitionDuration)); ok(tr.every((x) => x.startsWith('none0s')), 'animated: ' + tr[0]); await close(p)
   return 'no transform or transition on sections'
+})
+
+// ---- extra checks added after the agentic test review (G-01, G-02, G-03, G-05, G-06, G-08) ----
+T('AC-03', 'language', 'Compare the three dictionaries key by key', 'Same keys, no empty values, kk differs from en/ru except an allowlist', async () => {
+  const en = DICT.en, same = new Set(['brand', 'footer.text', 'lang.kk', 'lang.ru', 'lang.en', 'project.shop.name', 'project.album.name', 'project.campus.name', 'project.trustcore.name'])
+  for (const l of ['kk', 'ru']) {
+    ok(Object.keys(DICT[l]).join() === Object.keys(en).join(), l + ': keys differ')
+    for (const [k, v] of Object.entries(DICT[l])) {
+      ok(typeof v === 'string', l + ' ' + k + ' not a string')
+      if (!v && !k.endsWith('.desc')) throw new Error(l + ' empty: ' + k)
+      if (v === en[k] && !same.has(k) && !/\.desc$/.test(k) && !/^lang\./.test(k)) throw new Error(`${l}.${k} equals the English text (untranslated?)`)
+    }
+  }
+  const kkOnly = /[әғқңөұүһ]/i; ok(kkOnly.test(Object.values(DICT.kk).join(' ')), 'kk has no Kazakh letters'); ok(!kkOnly.test(Object.entries(DICT.ru).filter(([k]) => !k.startsWith('lang.')).map(([, v]) => v).join(' ')), 'ru contains Kazakh-only letters')
+  return `${Object.keys(en).length} keys in each language; no untranslated values; Kazakh-only letters only in kk`
+})
+T('AC-07', 'content', 'Compare every rendered subject card with the dictionary; check duplicates', 'Each card has its own title; known overlap is documented', async () => {
+  const dup = DATA.completedSubjects.filter((x) => DATA.currentSubjects.includes(x)); eq(dup.sort().join(), 'cyber,uiux', 'subjects in both lists (documented exception, to be confirmed by the student)')
+  for (const l of LANGS) {
+    const p = await open(); await p.goto(BASE + '?lang=' + l)
+    const titles = await p.locator('#subjects-completed h4').allInnerTexts(); eq(titles.join('|'), DATA.completedSubjects.map((k) => DICT[l]['subject.' + k + '.name']).join('|'), l + ' completed titles')
+    ok(new Set(titles).size === titles.length, l + ' duplicate titles in one list'); await close(p)
+  }
+  return 'all cards match the dictionary in order; titles unique inside each list; overlap uiux,cyber is the student\'s own data'
+})
+T('AC-02', 'language', 'Check priority URL > stored value > browser language, invalid values, hash', 'Priority holds, invalid values fall back safely, hash kept', async () => {
+  let p = await open({ locale: 'kk-KZ' }); await p.addInitScript(() => localStorage.setItem('lang', 'ru')); await p.goto(BASE); eq(await p.getAttribute('html', 'lang'), 'ru', 'stored beats browser'); await close(p)
+  p = await open(); await p.addInitScript(() => { if (!sessionStorage.getItem('seed')) { localStorage.setItem('lang', 'ru'); sessionStorage.setItem('seed', '1') } }); await p.goto(BASE + '?lang=en'); eq(await p.getAttribute('html', 'lang'), 'en', 'URL beats stored'); await close(p)
+  for (const bad of ['xx', 'KK', '']) { p = await open(); await p.goto(BASE + '?lang=' + bad); eq(await p.getAttribute('html', 'lang'), 'en', 'invalid ?lang=' + bad); ok(p.errors.length === 0, 'errors'); await close(p) }
+  p = await open(); await p.addInitScript(() => localStorage.setItem('lang', '<img src=x onerror=alert(1)>')); await p.goto(BASE); eq(await p.getAttribute('html', 'lang'), 'en', 'invalid stored value'); await close(p)
+  p = await open(); await p.goto(BASE + '#projects'); await p.click('[data-testid="lang-kk"]'); ok(p.url().endsWith('#projects') && p.url().includes('lang=kk'), 'hash lost: ' + p.url()); await close(p)
+  return 'URL > stored > browser; invalid ?lang and stored values fall back to en; hash preserved'
+})
+T('AC-08', 'links', 'Match every external href against the exact pattern', 'Only the owner\'s GitHub URLs, each a project key', async () => {
+  const p = await open(); await p.goto(BASE + '?lang=ru')
+  const hrefs = await p.$$eval('a[href^="http"]', (as) => as.map((a) => a.href)); const re = /^https:\/\/github\.com\/Bagdar-Nurlanzhan(\/[A-Za-z0-9._-]+)?$/
+  for (const h of hrefs) ok(re.test(h), 'unexpected external link ' + h)
+  for (const pr of DATA.projects) ok(hrefs.includes(pr.url), 'project link missing ' + pr.url)
+  const labels = await p.$$eval('#projects-list a', (as) => as.map((a) => a.getAttribute('aria-label'))); ok(labels.every((x) => x.startsWith(DICT.ru['projects.open'])), 'link labels not Russian'); await close(p)
+  return `${hrefs.length} external links match the exact pattern; labels localised`
+})
+T('AC-12', 'privacy', 'Scan all pages and dictionaries for phone, address, grade and ID patterns; check cookies and storage', 'No private patterns; no cookies; storage holds only lang', async () => {
+  const bad = [/\+?\d[\d\s().-]{6,}\d/, /\b\d{6,}\b/, /\b(GPA|grade|оценк|баға)\b/i, /\b(ул\.|көш|мкр|пр\.|str\.|apt\b)/i]
+  const texts = Object.values(DICT).flatMap((d) => Object.values(d)).concat([JSON.stringify(DATA.projects)])
+  for (const t of texts) for (const re of bad) ok(!re.test(t), `pattern ${re} in "${t.slice(0, 40)}"`)
+  const p = await open(); await p.goto(BASE); for (const l of LANGS) await p.click(`[data-testid="lang-${l}"]`)
+  eq(await p.evaluate(() => document.cookie), '', 'cookies'); eq(await p.evaluate(() => Object.keys(localStorage).join()), 'lang', 'localStorage keys')
+  eq(await p.locator('a[href^="mailto:"]').count(), 1, 'mailto links'); eq(await p.locator('a[href^="tel:"]').count(), 0, 'tel links')
+  eq(await p.locator('form, input, iframe, object, img').count(), 0, 'forms/inputs/frames/images'); await close(p)
+  const files = fs.readdirSync(SRC, { recursive: true }).filter((f) => fs.statSync(path.join(SRC, f)).isFile()); ok(files.every((f) => /\.(html|css|js|svg)$|(^|[\\/])\.htaccess$/.test(f)), 'unexpected file in src: ' + files.join(','))
+  return `no private patterns in ${texts.length} strings; cookies empty; storage keys: lang; ${files.length} files in src, all allowed types`
+})
+T('', 'error handling', 'Block content.js and data.js from loading', 'Page does not break; English fallback stays', async () => {
+  for (const f of ['content.js', 'data.js']) {
+    const p = await open(); await p.route('**/js/' + f, (r) => r.abort()); await p.goto(BASE + '?lang=ru')
+    ok(!p.errors.some((e) => /Uncaught|TypeError|ReferenceError/.test(e)), `${f}: uncaught error ${p.errors.join('|')}`); ok((await visibleTextOf(p, '#education')).includes('Kazakh-British') || f === 'data.js', f + ': fallback missing'); await close(p)
+  }
+  return 'no uncaught errors when a script is missing; fallback text visible'
+})
+T('', 'security', 'Search the source for dangerous DOM and script patterns', 'No innerHTML, eval, document.write, inline handlers or foreign scripts', async () => {
+  const js = fs.readFileSync(path.join(SRC, 'js/app.js'), 'utf8') + fs.readFileSync(path.join(SRC, 'js/data.js'), 'utf8')
+  ok(!/innerHTML|outerHTML|insertAdjacent|document\.write|\beval\(|new Function/.test(js), 'dangerous API in js')
+  for (const f of ['index.html', '404.html']) { const h = fs.readFileSync(path.join(SRC, f), 'utf8'); ok(!/\son\w+\s*=/.test(h), 'inline handler in ' + f); ok(!/<script[^>]+src="https?:/.test(h), 'foreign script in ' + f) }
+  return 'no innerHTML/eval/document.write; no inline handlers; no foreign scripts'
 })
 if (mode === 'deployed') {
   T('', 'deployed', 'Open the public URL over HTTPS and read response headers', 'HTTPS URL, 200 OK, charset utf-8', async () => {

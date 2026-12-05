@@ -78,8 +78,7 @@ a:hover { color: var(--ink); }
 section { padding: 3.2rem 0; }
 section + section { border-top: 1px solid var(--line); }
 .hero { position: relative; overflow: hidden; padding: 4rem 0 3.5rem; background: linear-gradient(180deg, #e8f5f3 0%, var(--bg) 100%); }
-.hero-inner { position: relative; z-index: 1; max-width: 46rem; margin: 0; margin-inline: auto; }
-.hero .wrap { max-width: 62rem; }
+.hero-inner { position: relative; z-index: 1; max-width: 46rem; margin-inline: auto; }
 .hero-inner > * { max-width: 42rem; }
 .eyebrow { color: var(--accent); font-weight: 700; font-size: .95rem; letter-spacing: .02em; margin-bottom: .5rem; }
 .lead { font-size: 1.2rem; }
@@ -100,7 +99,6 @@ section + section { border-top: 1px solid var(--line); }
 .card .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .6rem; padding: 0; list-style: none; }
 .tags li { font-size: .8rem; font-weight: 600; padding: .1rem .6rem; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--gold); color: var(--ink); }
-.facts { margin-top: 1rem; }
 
 .two { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-top: 1rem; }
 .plain { margin: 0; padding-left: 1.2rem; }

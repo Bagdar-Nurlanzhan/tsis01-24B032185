@@ -1,0 +1,4 @@
+F-02 header height (desktop 1024): 119 px; scroll-padding-top: 88px
+F-02 after click Contact: h2 top = 221 header bottom = 119
+F-03 activeElement after choosing a link in the mobile menu: BODY#
+F-05 subjects both completed and current: cyber,uiux
