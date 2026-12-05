@@ -1,0 +1,14 @@
+{
+  "name": "tsis01-automated-checks",
+  "private": true,
+  "type": "module",
+  "description": "Development-only browser checks for the website. Not part of the released site.",
+  "scripts": {
+    "test": "node run-tests.mjs"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.59.1"
+  }
+}

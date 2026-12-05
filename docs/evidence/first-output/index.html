@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurlanzhan Bagdar — personal website</title>
+  <meta name="description" content="Personal website of a KBTU student: education, subjects, projects, interests and plans.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#intro" data-i18n="brand">Nurlanzhan Bagdar</a>
+      <div class="tools">
+        <div class="langs" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Language">
+          <button type="button" data-testid="lang-kk" data-lang="kk" aria-pressed="false" data-i18n-attr="aria-label:lang.kk" aria-label="Қазақша">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" aria-pressed="false" data-i18n-attr="aria-label:lang.ru" aria-label="Русский">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" aria-pressed="true" data-i18n-attr="aria-label:lang.en" aria-label="English">EN</button>
+        </div>
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:menu.label" aria-label="Open or close the menu">
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span data-i18n="menu">Menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="site-nav" class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+      <ul>
+        <li><a href="#intro" data-i18n="nav.intro">About</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="intro" class="hero reveal" data-section="intro" aria-labelledby="intro-title">
+      <svg class="ornament" aria-hidden="true" focusable="false" viewBox="0 0 240 240" width="240" height="240">
+        <g fill="none" stroke-width="1.5">
+          <path d="M120 10 230 120 120 230 10 120Z" stroke="#2bb5c0"/>
+          <path d="M120 40 200 120 120 200 40 120Z" stroke="#2bb5c0"/>
+          <path d="M120 70 170 120 120 170 70 120Z" stroke="#c9a227"/>
+          <circle cx="120" cy="120" r="12" stroke="#c9a227"/>
+          <path d="M120 10v220M10 120h220" stroke="#2bb5c0" opacity=".4"/>
+        </g>
+      </svg>
+      <div class="wrap hero-inner">
+        <p class="eyebrow" data-i18n="intro.role">KBTU student · Information Systems · aspiring data analyst</p>
+        <h1 id="intro-title" data-i18n="brand">Nurlanzhan Bagdar</h1>
+        <p class="lead" data-i18n="intro.lead">I am a third-year student of Information Systems at KBTU. I want to become a data analyst and grow in data analysis and visualization.</p>
+        <p data-i18n="intro.bio">I do not have professional experience yet, but I work on study and personal projects on my own. I learn and use SQL, Python, Pandas and Power BI, and I know the basics of artificial intelligence. Through these projects I am gradually building practical data skills.</p>
+        <p><a class="btn" href="#projects" data-i18n="intro.cta">See projects</a></p>
+      </div>
+    </section>
+
+    <section id="education" class="reveal" data-section="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+        <dl class="facts">
+          <div class="card"><dt data-i18n="education.univ.label">University</dt><dd data-i18n="education.univ.value">Kazakh-British Technical University (KBTU)</dd></div>
+          <div class="card"><dt data-i18n="education.major.label">Major</dt><dd data-i18n="education.major.value">Information Systems</dd></div>
+          <div class="card"><dt data-i18n="education.year.label">Year</dt><dd data-i18n="education.year.value">Third year</dd></div>
+          <div class="card"><dt data-i18n="education.school.label">Previous school</dt><dd data-i18n="education.school.value">Zhansugurov Secondary School (communal state institution)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="subjects" class="reveal" data-section="subjects" aria-labelledby="subjects-title">
+      <div class="wrap">
+        <h2 id="subjects-title" data-i18n="subjects.title">Subjects</h2>
+        <h3 data-i18n="subjects.completed">Completed subjects</h3>
+        <ul class="cards" id="subjects-completed"></ul>
+        <h3 data-i18n="subjects.current">Studying now</h3>
+        <ul class="cards" id="subjects-current"></ul>
+      </div>
+    </section>
+
+    <section id="activities" class="reveal" data-section="activities" aria-labelledby="activities-title">
+      <div class="wrap">
+        <h2 id="activities-title" data-i18n="activities.title">Activities and achievements</h2>
+        <div class="two">
+          <div class="card">
+            <h3 data-i18n="activities.achievements">Achievements</h3>
+            <ul class="plain">
+              <li data-i18n="activities.a1">I graduated from music school, dombra class.</li>
+              <li data-i18n="activities.a2">I took part in olympiads in the Kazakh language and in informatics.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="activities.hobbies">Interests</h3>
+            <ul class="plain">
+              <li data-i18n="activities.h1">In my free time I like writing poems.</li>
+              <li data-i18n="activities.h2">I sometimes draw.</li>
+              <li data-i18n="activities.h3">I go to the gym.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal" data-section="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+        <p data-i18n="projects.intro">All projects are public GitHub repositories. Note: some projects were made with the help of an AI assistant.</p>
+        <ul class="cards" id="projects-list"></ul>
+      </div>
+    </section>
+
+    <section id="plans" class="reveal" data-section="plans" aria-labelledby="plans-title">
+      <div class="wrap">
+        <h2 id="plans-title" data-i18n="plans.title">Plans</h2>
+        <ul class="plain plans">
+          <li data-i18n="plans.p1">Keep improving my technical skills.</li>
+          <li data-i18n="plans.p2">Build portfolio projects.</li>
+          <li data-i18n="plans.p3">Get my first practical experience in data analytics.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal" data-section="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.text">Write to me by email or look at my projects on GitHub.</p>
+        <ul class="plain contact-list">
+          <li>
+            <span class="label" data-i18n="contact.email">Email</span>:
+            <span id="email-slot"></span>
+            <noscript><span data-i18n="contact.noscript">Enable JavaScript to see the email address.</span></noscript>
+          </li>
+          <li><a id="github-link" href="https://github.com/Bagdar-Nurlanzhan" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">GitHub profile</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="privacy" class="reveal" data-section="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+        <p data-i18n="privacy.text">This site does not use cookies, analytics or forms and does not send data anywhere. Only your language choice is stored in your browser (localStorage). I do not publish my phone number, home address, grades or documents.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><p data-i18n="footer.text">© 2026 Nurlanzhan Bagdar</p></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
