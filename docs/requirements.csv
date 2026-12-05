@@ -1,1 +1,42 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English on every main page",high,1
+FR-02,FR,,"Home section introduces the student: name, university, major, year and a short honest bio",high,1
+FR-03,FR,,"Education section shows KBTU, the major and the previous school",high,1
+FR-04,FR,,Subjects section lists completed and current subjects with short accurate descriptions,high,1
+FR-05,FR,,"Activities section presents hobbies, achievements and extracurricular activities",medium,1
+FR-06,FR,,Projects section links to the student's public GitHub repositories with truthful descriptions,medium,2
+FR-07,FR,,Plans section describes future study and career plans,medium,1
+FR-08,FR,,Contact section gives an email and a GitHub link; a privacy statement is visible in all languages,high,1
+FR-09,FR,,The chosen language is remembered and can be shared with a URL parameter (?lang=kk),medium,2
+FR-10,FR,,On small screens navigation is available through a menu button,medium,2
+NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px width and a usable layout on desktop,high,1
+NFR-02,NFR,,Usability: every section is reachable in at most two actions; language buttons are always visible,medium,1
+NFR-03,NFR,,"Accessibility: semantic HTML, alt text, keyboard operation, visible focus, skip link, contrast, reduced motion",high,1
+NFR-04,NFR,,"Privacy: no phone, home address, grades, documents, student ID or private photos are published",high,1
+NFR-05,NFR,,"Security: HTTPS only, no secrets, no third-party scripts, no forms, text inserted with textContent only",high,1
+NFR-06,NFR,,Performance: total transfer below 300 KB and no requests to other origins,medium,2
+NFR-07,NFR,,"Maintainability: content is separate from markup and styles, and the structure is documented",medium,1
+NFR-08,NFR,,Compatibility: works in current Chromium-based browsers and Firefox without build tools,low,2
+US-01,US,FR-01,As a Russian-speaking visitor I want to read the site in Russian,high,1
+AC-01,AC,US-01,"Given the home page, When I select RU, Then all visible text is Russian and html lang is ru",high,1
+AC-02,AC,US-01,"Given I selected RU, When I reload the page, Then the page is still in Russian",high,2
+US-02,US,FR-01,As a Kazakh-speaking visitor I want to read the site in Kazakh with correct letters,high,1
+AC-03,AC,US-02,"Given the home page, When I select KK, Then all visible text is Kazakh and html lang is kk",high,1
+AC-04,AC,US-02,"Given KK is selected, When I read the text, Then Kazakh letters such as ә ғ қ ң ө ұ ү һ і are shown correctly",high,1
+US-03,US,FR-01,As an English-speaking visitor I want to read the site in English,high,1
+AC-05,AC,US-03,"Given the home page, When I select EN, Then all visible text is English and html lang is en",high,1
+US-04,US,FR-03,As a teacher or recruiter I want to see education and subjects,high,1
+AC-06,AC,US-04,"Given any language, When I open the education section, Then KBTU, the major and the school are shown",high,1
+AC-07,AC,US-04,"Given any language, When I open the subjects section, Then at least 10 completed subjects are listed",medium,1
+US-05,US,FR-06,As a visitor I want to open the student's projects safely,medium,2
+AC-08,AC,US-05,"Given the projects section, When I follow a project link, Then it opens a public GitHub repository over HTTPS",medium,2
+AC-09,AC,US-05,"Given the site, When it loads, Then there are no http:// links or assets",high,2
+US-06,US,FR-10,As a mobile visitor I want a usable navigation menu,medium,2
+AC-10,AC,US-06,"Given a 375 px wide screen, When I press the menu button, Then the navigation opens and the page does not scroll horizontally",medium,2
+AC-11,AC,US-06,"Given the menu is open, When I choose a section, Then the menu closes and the section is shown",medium,2
+US-07,US,FR-08,As a visitor I want to contact the student without private data being exposed,high,1
+AC-12,AC,US-07,"Given the contact section, When I read it, Then only an email and a GitHub link are shown and there is no phone or address",high,1
+AC-13,AC,US-07,"Given any language, When I open the privacy section, Then the privacy statement is shown in that language",high,1
+US-08,US,NFR-03,As a keyboard or screen reader user I want to use the site without a mouse,high,1
+AC-14,AC,US-08,"Given the home page, When I use Tab and automated accessibility checks, Then a skip link works, focus is visible and no serious violations are found",high,2
+AC-15,AC,US-08,"Given the language buttons, When I select a language, Then the active button is announced with aria-pressed",medium,2
