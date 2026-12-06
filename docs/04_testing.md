@@ -20,6 +20,7 @@ A person other than the author must test the public site. Test sheet: `evidence/
 | D-3 | Language buttons' accessible names did not contain the visible text (KK vs "Қазақша") | Own review of the code | Names are "KK — Қазақша" etc. | commit 8385bcc |
 | D-4 | Keyboard focus lost after choosing a link in the mobile menu | AI review F-03, reproduced | Focus moves to the chosen section | commit 00de7c8, test T-24 |
 | D-5 | Two subjects listed as both completed and current | AI test review, confirmed with the student | Removed from completed | commit 667fa1b, test T-28 |
+| D-7 | In dark system mode the page first showed light colours and faded to dark after the script ran (flash, and flaky contrast measurement) | Intermittent axe contrast failure in the tests | Dark colours are also applied directly from the system setting in CSS; tests wait for transitions | `src/css/style.css`, tests T-14, T-34 |
 | D-6 | Test-script defects: SVG ornament counted as overflow; browser locale; Kazakh-letter check; sort order; template `.gitkeep` | First test runs | Tests corrected | `evidence/test-run-local-1.txt` to `-5.txt` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup

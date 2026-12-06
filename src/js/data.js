@@ -3,7 +3,7 @@ window.SITE_DATA = {
   github: 'https://github.com/Bagdar-Nurlanzhan',
   email: { user: 'b_nurlanzhan', domain: 'kbtu.kz' },
   languages: ['kk', 'ru', 'en'],
-  completedSubjects: ['stats', 'db', 'algo', 'arch', 'discrete', 'linalg', 'calc', 'prog', 'oop', 'web', 'bi'],
+  completedSubjects: ['english', 'ict', 'history', 'calc', 'linalg', 'prog', 'discrete', 'socpol', 'algo', 'arch', 'db', 'russian', 'stats', 'pe', 'bi', 'web', 'itinfra', 'oop', 'kazprof'],
   currentSubjects: ['uiux', 'devtools', 'ai', 'cyber', 'bizis'],
   projects: [
     { key: 'trustcore', url: 'https://github.com/Bagdar-Nurlanzhan/PowerBI', tags: ['Power BI'] },

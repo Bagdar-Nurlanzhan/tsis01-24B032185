@@ -8,7 +8,7 @@ All text was supplied or confirmed by the student on 5 December 2026. The Kazakh
 | C-01 | Name and role line, short bio | yes | yes | yes | Student's own text | Student | RU original; KK/EN drafted by AI, to be reviewed by student |
 | C-02 | Education: KBTU, major, year | yes | yes | yes | Student | Student | same |
 | C-03 | Previous school name | yes | yes | yes | Student (spelling to be confirmed) | Student | same |
-| C-04 | Completed and current subjects, short descriptions | yes | yes | yes | Subject names by student; one-line descriptions drafted by AI | Student | descriptions to be checked by student |
+| C-04 | Completed (19, official names from the student's study record) and current subjects, short descriptions | yes | yes | yes | Subject names by student (screenshots of her study record, 6 December 2026); one-line descriptions drafted by AI | Student | descriptions to be checked by student; grades, GPA and credits are not published |
 | C-05 | Hobbies, achievements, activities | yes | yes | yes | Student | Student | same |
 | C-06 | Projects (5) with links | yes | yes | yes | Public GitHub READMEs and descriptions of the student | Student | links tested |
 | C-07 | Plans | yes | yes | yes | Student | Student | same |

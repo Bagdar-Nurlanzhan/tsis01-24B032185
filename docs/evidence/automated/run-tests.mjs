@@ -85,7 +85,7 @@ async function textMatchesDictionary(page, lang) {
   eq(await page.getAttribute('html', 'lang'), lang, 'html lang')
   // lists rendered by JavaScript
   const subjects = await page.locator('#subjects-completed li h4').allInnerTexts()
-  eq(subjects[0], DICT[lang]['subject.stats.name'], 'first subject')
+  eq(subjects[0], DICT[lang]['subject.' + DATA.completedSubjects[0] + '.name'], 'first subject')
 }
 
 const tests = []
@@ -191,7 +191,7 @@ T('AC-14', 'accessibility', 'Press Tab, follow the skip link, run axe-core in ea
   const imgs = await p.$$eval('img', (is) => is.filter((i) => !i.hasAttribute('alt')).length); eq(imgs, 0, 'images without alt'); await close(p)
   let summary = []
   for (const [l, w] of [['kk', 1280], ['ru', 1280], ['en', 1280], ['en', 375]]) {
-    const q = await open({ width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE })
+    const q = await open({ width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE }); await q.waitForTimeout(800) /* let page transitions and the hero animation settle before axe measures */
     const r = await q.evaluate(() => axe.run(document, { resultTypes: ['violations'] }))
     const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)); ok(bad.length === 0, `${l}/${w}: ` + bad.map((v) => v.id).join(','))
     summary.push(`${l}/${w}px: ${r.violations.length} violations (0 serious)`); await close(q)
@@ -342,7 +342,7 @@ T('AC-16', 'accessibility', 'Open the site in dark system mode, toggle the theme
   await p.screenshot({ path: path.join(SHOTS, `${mode}-dark-desktop.png`), fullPage: true }); await close(p)
   const seen = []
   for (const [scheme, w, l] of [['dark', 1280, 'kk'], ['dark', 375, 'en'], ['light', 1280, 'ru']]) {
-    const q = await open({ colorScheme: scheme, width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE })
+    const q = await open({ colorScheme: scheme, width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE }); await q.waitForTimeout(800)
     if (scheme === 'light') { await q.click('[data-testid="theme"]'); eq(await q.getAttribute('html', 'data-theme'), 'dark', 'toggle to dark'); await q.waitForTimeout(700) /* let the colour transition finish before axe measures contrast */ }
     const r = await q.evaluate(() => axe.run(document, { resultTypes: ['violations'] })); const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact))
     ok(bad.length === 0, `${scheme}/${w}/${l}: ` + bad.map((v) => v.id + ' ' + v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(';')).join(',')); seen.push(`${scheme}/${w}px/${l}: ${r.violations.length} violations (0 serious)`)
