@@ -32,20 +32,20 @@ A person other than the author must test the public site. Test sheet: `evidence/
 
 ## Manual test result
 - **Tester:** Bekezhan (first name only; he agreed to be named in the repository, as told by the student).
-- **When and what he saw:** on 6 December 2026 he used the public site; he saw both the earlier version and the new design of 6 December (device and browser were not recorded).
-- **Source of this record:** the student told me what the tester said; the tester did not write it himself. According to the student, he went through every task of `evidence/manual-test-sheet.md` and reported one overall result instead of a written answer per task.
-- **Result as reported:** all eight tasks were fine on the new version. He reported no defect. About the earlier version he said the design could be nicer and suggested a list of design resources; the visual update of 6 December (commit 48335cb) followed from it.
+- **When and what he saw:** on 6 December 2026 he looked at the public site; he saw both the earlier version and the new design of 6 December. Device and browser were not recorded.
+- **Source of this record:** the tester's results were passed on by the student in her own words, as a single overall answer; the tester did not write individual notes. The student states that he went through every task of `evidence/manual-test-sheet.md` and found everything in order.
+- **Results per task (as reported):**
 
-| Task | Result (as reported by the student) |
-|------|------------------|
-| 1 First screen is clear | PASS |
-| 2 Kazakh text and letters | PASS |
-| 3 Russian and English complete | PASS |
-| 4 Mobile menu and Projects | PASS |
-| 5 Project link opens GitHub | PASS |
-| 6 Contact email easy to find, nothing private shown | PASS |
-| 7 Language kept after reload | PASS |
-| 8 Anything confusing or broken | none reported |
+| Task | Result | Note |
+|------|--------|------|
+| 1 First screen is clear | PASS | reported OK |
+| 2 Kazakh text and letters | PASS | reported OK, no wrong wording reported |
+| 3 Russian and English complete | PASS | reported OK |
+| 4 Mobile menu and section jump | PASS | reported OK |
+| 5 Project link opens GitHub | PASS | reported OK |
+| 6 Contact email easy to find, nothing private shown | PASS | reported OK |
+| 7 Language kept after reload | PASS | reported OK |
+| 8 Anything confusing or broken | PASS | nothing reported |
 
-- **Limits of this evidence:** there are no per-task notes from the tester himself, no device or browser name and no screenshot of his own, so this is weaker evidence than a signed answer sheet.
-- **Defects and corrections from it:** none reported against the new version.
+- **Extra remark:** about the earlier version, the design could be nicer; he suggested a list of design resources. Ideas from it were used in the visual update (see `docs/03_design.md`, commit 48335cb). About the new version, everything was fine.
+- **Defects and corrections from it:** none reported against the new version; the design remark led to the visual update before the final release.

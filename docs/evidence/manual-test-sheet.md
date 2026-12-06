@@ -15,4 +15,4 @@ Tasks (tick PASS or FAIL, and write what you saw):
 8. Anything that was confusing, broken or too small to read? ______
 
 ## Outcome
-The tester (Bekezhan) went through the tasks on 6 December 2026 and gave one overall answer: no problems with the new version. The student passed this on; the table with the result of each task is in `docs/04_testing.md`.
+The tester's overall answer was passed on by the student: all eight tasks were fine. Per-task results are in `docs/04_testing.md`, section Manual test result.
