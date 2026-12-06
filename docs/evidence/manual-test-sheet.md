@@ -15,4 +15,4 @@ Tasks (tick PASS or FAIL, and write what you saw):
 8. Anything that was confusing, broken or too small to read? ______
 
 ## Outcome
-The tester gave only overall feedback (see `docs/04_testing.md`, section Manual test result); this sheet was not filled in task by task.
+The tester (Bekezhan) went through the tasks on 6 December 2026 and gave one overall answer: no problems with the new version. The student passed this on; the table with the result of each task is in `docs/04_testing.md`.
