@@ -3,9 +3,9 @@
 Traceability: every acceptance criterion AC-01 to AC-15 in `docs/requirements.csv` is tested at least once in `docs/tests.csv` (columns `ac_id`, `result`, `evidence`). No AC is without a test.
 
 ## Automated checks
-- Suite: `docs/evidence/automated/run-tests.mjs` (Playwright driving Microsoft Edge, axe-core 4.14.1). 33 checks on the local build, same checks plus deployed-site checks on the public site.
-- Result on the final local build (5 December 2026): **33 of 33 passed** (`evidence/test-run-local-8-final.txt`, `evidence/test-results-local.json`).
-- Categories: language switching (3 languages, dictionary comparison, persistence, URL parameter, browser language, priorities, invalid values), Kazakh letters, content, links (HTTP 200, exact URL pattern), HTTPS and no foreign requests, 375 px layout, mobile menu and keyboard, accessibility (axe-core in kk, ru, en and on mobile; skip link; focus; aria-pressed; reduced motion), privacy scan, error handling (404, blocked storage, no JavaScript, missing scripts), performance (18 KB transferred), source scan (no innerHTML, eval, inline handlers, foreign scripts).
+- Suite: `docs/evidence/automated/run-tests.mjs` (Playwright driving Microsoft Edge, axe-core 4.14.1). 36 checks on the local build, same checks plus deployed-site checks on the public site.
+- Result on the final local build (5 December 2026): **36 of 36 passed** (`evidence/test-run-local-12-final.txt`, `evidence/test-results-local.json`).
+- Categories: language switching (3 languages, dictionary comparison, persistence, URL parameter, browser language, priorities, invalid values), Kazakh letters, content, links (HTTP 200, exact URL pattern), HTTPS and no foreign requests, 375 px layout, mobile menu and keyboard, accessibility (axe-core in kk, ru, en, on mobile and in the dark theme; skip link; focus; aria-pressed; reduced motion), privacy scan, error handling (404, blocked storage, no JavaScript, missing scripts), performance (18 KB transferred), source scan (no innerHTML, eval, inline handlers, foreign scripts).
 - Development tools audit: `npm audit` found 0 vulnerabilities (`evidence/sca-npm-audit.txt`). The website itself uses no packages.
 - Failures during development are kept in the logs: `evidence/test-run-local-1.txt` (2 failures, both defects of my test script), `test-run-local-4.txt` (3 failures, all test-script defects found while adding checks). See `ai/exchange-04.md`.
 
