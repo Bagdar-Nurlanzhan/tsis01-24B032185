@@ -9,6 +9,7 @@ FR-07,FR,,Plans section describes future study and career plans,medium,1
 FR-08,FR,,Contact section gives an email and a GitHub link; a privacy statement is visible in all languages,high,1
 FR-09,FR,,The chosen language is remembered and can be shared with a URL parameter (?lang=kk),medium,2
 FR-10,FR,,On small screens navigation is available through a menu button,medium,2
+FR-11,FR,,The page follows the system light or dark setting and the visitor can switch the theme for the current visit,low,2
 NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px width and a usable layout on desktop,high,1
 NFR-02,NFR,,Usability: every section is reachable in at most two actions; language buttons are always visible,medium,1
 NFR-03,NFR,,"Accessibility: semantic HTML, alt text, keyboard operation, visible focus, skip link, contrast, reduced motion",high,1
@@ -40,3 +41,5 @@ AC-13,AC,US-07,"Given any language, When I open the privacy section, Then the pr
 US-08,US,NFR-03,As a keyboard or screen reader user I want to use the site without a mouse,high,1
 AC-14,AC,US-08,"Given the home page, When I use Tab and automated accessibility checks, Then a skip link works, focus is visible and no serious violations are found",high,2
 AC-15,AC,US-08,"Given the language buttons, When I select a language, Then the active button is announced with aria-pressed",medium,2
+US-09,US,FR-11,As a visitor who prefers a dark screen I want a dark theme,low,2
+AC-16,AC,US-09,"Given a dark system setting, When the site opens, Then the dark theme is used, the theme button switches it, and accessibility checks pass in both themes",low,2

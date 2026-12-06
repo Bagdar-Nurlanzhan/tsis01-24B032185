@@ -307,15 +307,112 @@
   }
 
   // ==========================================================================
+  // Visual enhancements (no storage, no external requests)
+  // ==========================================================================
+
+  // Theme: follows the system setting; the button switches it for this visit only.
+  function initTheme() {
+    var btn = doc.querySelector('[data-testid="theme"]');
+    var dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    function apply() {
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    apply();
+    if (btn) btn.addEventListener('click', function () { dark = !dark; apply(); });
+  }
+
+  // Thin progress bar at the top of the page.
+  function initProgress() {
+    var bar = doc.querySelector('.progress span');
+    if (!bar) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      var max = doc.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : '0');
+    }
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  // Marks the nav link of the section that is currently in view.
+  function initActiveNav() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = doc.querySelectorAll('#site-nav a[href^="#"]');
+    var sections = doc.querySelectorAll('main section[id]');
+    if (!links.length || !sections.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].getAttribute('href') === '#' + e.target.id) links[i].setAttribute('aria-current', 'location');
+          else links[i].removeAttribute('aria-current');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (var j = 0; j < sections.length; j++) io.observe(sections[j]);
+  }
+
+  // Soft light that follows the pointer over a card.
+  function initCardGlow() {
+    doc.addEventListener('pointermove', function (ev) {
+      var card = ev.target.closest && ev.target.closest('.card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // Numbers in the stats strip come from data.js and count up once.
+  function initStats() {
+    var counts = {
+      completed: (DATA.completedSubjects || []).length,
+      current: (DATA.currentSubjects || []).length,
+      projects: (DATA.projects || []).filter(function (p) { return isHttpsUrl(p.url); }).length,
+      languages: LANGS.length
+    };
+    var nodes = doc.querySelectorAll('[data-count]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-count');
+      if (typeof counts[key] === 'number') nodes[i].textContent = String(counts[key]);
+    }
+    if (prefersReducedMotion() || !('IntersectionObserver' in window) || !nodes.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var target = Number(e.target.textContent), start = null;
+        function step(now) {
+          if (start === null) start = now;
+          var f = Math.min(1, (now - start) / 900);
+          e.target.textContent = String(Math.round(target * (1 - Math.pow(1 - f, 3))));
+          if (f < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      });
+    });
+    for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
+  }
+
+  // ==========================================================================
   // Start-up
   // ==========================================================================
 
   function init() {
     renderEmail();
     initLangButtons();
+    initTheme();
     initMenu();
     setLang(detectLang(), false);
     initReveal();
+    initProgress();
+    initActiveNav();
+    initCardGlow();
+    initStats();
   }
 
   root.classList.add('js');

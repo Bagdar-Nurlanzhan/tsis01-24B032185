@@ -52,7 +52,7 @@ const results = []
 const today = new Date().toISOString().slice(0, 10)
 
 async function open(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: opts.width || 1280, height: opts.height || 900 }, reducedMotion: opts.reducedMotion, locale: opts.locale || 'en-US', javaScriptEnabled: opts.js !== false, bypassCSP: !!opts.bypassCSP })
+  const ctx = await browser.newContext({ viewport: { width: opts.width || 1280, height: opts.height || 900 }, reducedMotion: opts.reducedMotion, colorScheme: opts.colorScheme, locale: opts.locale || 'en-US', javaScriptEnabled: opts.js !== false, bypassCSP: !!opts.bypassCSP })
   if (opts.blockStorage) await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } }) })
   const page = await ctx.newPage()
   page.errors = []
@@ -334,6 +334,32 @@ T('', 'security', 'Search the source for dangerous DOM and script patterns', 'No
   ok(!/innerHTML|outerHTML|insertAdjacent|document\.write|\beval\(|new Function/.test(js), 'dangerous API in js')
   for (const f of ['index.html', '404.html']) { const h = fs.readFileSync(path.join(SRC, f), 'utf8'); ok(!/\son\w+\s*=/.test(h), 'inline handler in ' + f); ok(!/<script[^>]+src="https?:/.test(h), 'foreign script in ' + f) }
   return 'no innerHTML/eval/document.write; no inline handlers; no foreign scripts'
+})
+
+// ---- visual enhancements (iteration 2, after the design update of 6 December 2026) ----
+T('AC-16', 'accessibility', 'Open the site in dark system mode, toggle the theme button, run axe-core in both themes (kk desktop, en 375 px)', 'Theme follows the system and the button; no serious or critical violations in either theme', async () => {
+  let p = await open({ colorScheme: 'dark' }); await p.goto(BASE + '?lang=kk'); eq(await p.getAttribute('html', 'data-theme'), 'dark', 'dark by system'); eq(await p.getAttribute('[data-testid="theme"]', 'aria-pressed'), 'true', 'aria-pressed dark')
+  await p.screenshot({ path: path.join(SHOTS, `${mode}-dark-desktop.png`), fullPage: true }); await close(p)
+  const seen = []
+  for (const [scheme, w, l] of [['dark', 1280, 'kk'], ['dark', 375, 'en'], ['light', 1280, 'ru']]) {
+    const q = await open({ colorScheme: scheme, width: w, bypassCSP: true }); await q.goto(BASE + '?lang=' + l); await q.addScriptTag({ content: AXE })
+    if (scheme === 'light') { await q.click('[data-testid="theme"]'); eq(await q.getAttribute('html', 'data-theme'), 'dark', 'toggle to dark'); await q.waitForTimeout(700) /* let the colour transition finish before axe measures contrast */ }
+    const r = await q.evaluate(() => axe.run(document, { resultTypes: ['violations'] })); const bad = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact))
+    ok(bad.length === 0, `${scheme}/${w}/${l}: ` + bad.map((v) => v.id + ' ' + v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(';')).join(',')); seen.push(`${scheme}/${w}px/${l}: ${r.violations.length} violations (0 serious)`)
+    if (w === 375) await q.screenshot({ path: path.join(SHOTS, `${mode}-dark-mobile.png`), fullPage: true }); await close(q)
+  }
+  return 'dark by system, button switches; axe-core ' + seen.join('; ')
+})
+T('AC-06', 'content', 'Read the numbers of the stats strip in every language', 'Numbers equal the data (11, 5, 5, 3) after the count-up', async () => {
+  for (const l of LANGS) {
+    const p = await open(); await p.goto(BASE + '?lang=' + l); await p.waitForTimeout(1500)
+    eq((await p.locator('.stats dd').allInnerTexts()).join(','), [DATA.completedSubjects.length, DATA.currentSubjects.length, DATA.projects.length, DATA.languages.length].join(','), l + ' stats'); await close(p)
+  } return 'stats 11, 5, 5, 3 in kk, ru and en'
+})
+T('', 'navigation', 'Scroll to Projects and read the progress bar and the active nav link', 'Progress bar grows; Projects link is marked aria-current', async () => {
+  const p = await open(); await p.goto(BASE + '?lang=en'); await p.evaluate(() => document.querySelector('#projects').scrollIntoView()); await p.waitForTimeout(900)
+  eq(await p.getAttribute('#site-nav a[href="#projects"]', 'aria-current'), 'location', 'aria-current'); const v = Number(await p.evaluate(() => getComputedStyle(document.querySelector('.progress span')).getPropertyValue('--p'))); ok(v > 0.2 && v < 1, 'progress ' + v)
+  const sw = await p.evaluate(() => document.documentElement.scrollWidth); ok(sw <= 1280, 'scrollWidth ' + sw); await close(p); return `Projects link active; progress ${v.toFixed(2)}`
 })
 if (mode === 'deployed') {
   T('', 'deployed', 'Open the public URL over HTTPS and read response headers', 'HTTPS URL, 200 OK, charset utf-8', async () => {

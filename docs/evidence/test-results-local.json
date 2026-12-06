@@ -7,9 +7,9 @@
     "expected": "All data-i18n texts equal the Russian dictionary and html lang is ru",
     "actual": "all texts match the ru dictionary; html lang=ru",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-02",
@@ -19,9 +19,9 @@
     "expected": "All data-i18n texts equal the Kazakh dictionary and html lang is kk",
     "actual": "all texts match the kk dictionary; html lang=kk",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-03",
@@ -31,9 +31,9 @@
     "expected": "All data-i18n texts equal the English dictionary and html lang is en",
     "actual": "all texts match the en dictionary; html lang=en",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-04",
@@ -43,9 +43,9 @@
     "expected": "Page is still Russian (localStorage)",
     "actual": "RU kept after reopening and reload",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-05",
@@ -55,9 +55,9 @@
     "expected": "Letters ә ғ қ ң ө ұ ү і are present, no replacement characters",
     "actual": "all eight letters shown; charset UTF-8; no U+FFFD",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-06",
@@ -67,9 +67,9 @@
     "expected": "KBTU, major and school are shown",
     "actual": "university, major and school present in kk, ru and en",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-07",
@@ -79,9 +79,9 @@
     "expected": "At least 10 subjects with descriptions",
     "actual": "completed subjects: 11, 11, 11 (all with descriptions)",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-08",
@@ -91,9 +91,9 @@
     "expected": "https GitHub URL, rel noopener, HTTP 200",
     "actual": "6 links checked, all HTTP 200",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-09",
@@ -103,9 +103,9 @@
     "expected": "No http:// links or assets, no other origins",
     "actual": "no http:// strings; no requests to other origins",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-10",
@@ -115,9 +115,9 @@
     "expected": "Navigation opens; no horizontal scrolling",
     "actual": "menu opened; aria-expanded true; scrollWidth 375",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-11",
@@ -127,9 +127,9 @@
     "expected": "Menu closes and the section is in view",
     "actual": "menu closed; Projects section scrolled into view",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-12",
@@ -139,9 +139,9 @@
     "expected": "Email and GitHub only; no phone or address",
     "actual": "email and GitHub link only; email is not in the static HTML",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-13",
@@ -151,9 +151,9 @@
     "expected": "Privacy statement in the selected language",
     "actual": "privacy text matches the dictionary in kk, ru and en",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-14",
@@ -163,9 +163,9 @@
     "expected": "Skip link works, focus visible, no serious or critical violations",
     "actual": "skip link and focus ok; axe-core kk/1280px: 0 violations (0 serious); ru/1280px: 0 violations (0 serious); en/1280px: 0 violations (0 serious); en/375px: 0 violations (0 serious)",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-15",
@@ -175,9 +175,9 @@
     "expected": "Exactly the chosen button is pressed",
     "actual": "aria-pressed follows the selected language",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-16",
@@ -187,9 +187,9 @@
     "expected": "Kazakh page; URL keeps the parameter",
     "actual": "parameter read and updated",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-17",
@@ -199,9 +199,9 @@
     "expected": "No horizontal scrolling and no element wider than the screen",
     "actual": "scrollWidth 375, 375, 375 (375 px screens)",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-18",
@@ -211,9 +211,9 @@
     "expected": "All three are localised",
     "actual": "three distinct titles and descriptions",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-19",
@@ -223,9 +223,9 @@
     "expected": "kk, ru and the English default",
     "actual": "kk-KZ->kk, ru-RU->ru, fr-FR->en",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-20",
@@ -235,9 +235,9 @@
     "expected": "Custom, language-aware 404 page",
     "actual": "status 404 with localised custom page",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-21",
@@ -247,9 +247,9 @@
     "expected": "Site still works for the visit",
     "actual": "language switch works without storage, no uncaught errors",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-22",
@@ -259,9 +259,9 @@
     "expected": "Main English text is still readable",
     "actual": "English fallback shown (subject and project lists need JavaScript: known limitation)",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-23",
@@ -269,11 +269,11 @@
     "category": "performance",
     "steps": "Load the home page and sum transferred bytes",
     "expected": "Under 300 KB, no console errors, no other origins",
-    "actual": "46 KB transferred; no console errors",
+    "actual": "52 KB transferred; no console errors",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-24",
@@ -283,9 +283,9 @@
     "expected": "Focus moves to the chosen section (not lost)",
     "actual": "focus on #education after the menu closes",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-25",
@@ -295,9 +295,9 @@
     "expected": "Policy present, no violations reported",
     "actual": "CSP present on both pages; no violations while switching languages",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-26",
@@ -307,9 +307,9 @@
     "expected": "Sections are not animated",
     "actual": "no transform or transition on sections",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-27",
@@ -317,11 +317,11 @@
     "category": "language",
     "steps": "Compare the three dictionaries key by key",
     "expected": "Same keys, no empty values, kk differs from en/ru except an allowlist",
-    "actual": "104 keys in each language; no untranslated values; Kazakh-only letters only in kk",
+    "actual": "111 keys in each language; no untranslated values; Kazakh-only letters only in kk",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-28",
@@ -331,9 +331,9 @@
     "expected": "Each card has its own title; no subject is both completed and current",
     "actual": "all cards match the dictionary in order; titles unique inside each list; overlap uiux,cyber is the student's own data",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-29",
@@ -343,9 +343,9 @@
     "expected": "Priority holds, invalid values fall back safely, hash kept",
     "actual": "URL > stored > browser; invalid ?lang and stored values fall back to en; hash preserved",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-30",
@@ -355,9 +355,9 @@
     "expected": "Only the owner's GitHub URLs, each a project key",
     "actual": "6 external links match the exact pattern; labels localised",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-31",
@@ -365,11 +365,11 @@
     "category": "privacy",
     "steps": "Scan all pages and dictionaries for phone, address, grade and ID patterns; check cookies and storage",
     "expected": "No private patterns; no cookies; storage holds only lang",
-    "actual": "no private patterns in 313 strings; cookies empty; storage keys: lang; 8 files in src, all allowed types",
+    "actual": "no private patterns in 334 strings; cookies empty; storage keys: lang; 8 files in src, all allowed types",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-32",
@@ -379,9 +379,9 @@
     "expected": "Page does not break; English fallback stays",
     "actual": "no uncaught errors when a script is missing; fallback text visible",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
   },
   {
     "test_id": "T-33",
@@ -391,8 +391,44 @@
     "expected": "No innerHTML, eval, document.write, inline handlers or foreign scripts",
     "actual": "no innerHTML/eval/document.write; no inline handlers; no foreign scripts",
     "result": "PASS",
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "mode": "local",
-    "base": "http://127.0.0.1:6483/"
+    "base": "http://127.0.0.1:35740/"
+  },
+  {
+    "test_id": "T-34",
+    "ac_id": "AC-16",
+    "category": "accessibility",
+    "steps": "Open the site in dark system mode, toggle the theme button, run axe-core in both themes (kk desktop, en 375 px)",
+    "expected": "Theme follows the system and the button; no serious or critical violations in either theme",
+    "actual": "dark by system, button switches; axe-core dark/1280px/kk: 0 violations (0 serious); dark/375px/en: 0 violations (0 serious); light/1280px/ru: 0 violations (0 serious)",
+    "result": "PASS",
+    "date": "2026-12-06",
+    "mode": "local",
+    "base": "http://127.0.0.1:35740/"
+  },
+  {
+    "test_id": "T-35",
+    "ac_id": "AC-06",
+    "category": "content",
+    "steps": "Read the numbers of the stats strip in every language",
+    "expected": "Numbers equal the data (11, 5, 5, 3) after the count-up",
+    "actual": "stats 11, 5, 5, 3 in kk, ru and en",
+    "result": "PASS",
+    "date": "2026-12-06",
+    "mode": "local",
+    "base": "http://127.0.0.1:35740/"
+  },
+  {
+    "test_id": "T-36",
+    "ac_id": "",
+    "category": "navigation",
+    "steps": "Scroll to Projects and read the progress bar and the active nav link",
+    "expected": "Progress bar grows; Projects link is marked aria-current",
+    "actual": "Projects link active; progress 0.69",
+    "result": "PASS",
+    "date": "2026-12-06",
+    "mode": "local",
+    "base": "http://127.0.0.1:35740/"
   }
 ]

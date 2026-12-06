@@ -41,6 +41,6 @@ Authentication and restricted areas (not needed, `has_auth` is false), contact f
 | FR-06 projects, FR-09 URL parameter and remembered language, FR-10 mobile menu, NFR-06 performance, NFR-08 compatibility, accessibility checks (AC-14, AC-15) | medium | 2 |
 
 Iteration 1 (5 December 2026): requirements, privacy review, design, first AI-generated version, content in three languages.
-Iteration 2 (5-6 December 2026): corrections after tests and agentic review, projects section, menu, URL parameter, hosting and launch.
+Iteration 2 (5-6 December 2026): corrections after tests and agentic review, projects section, menu, URL parameter, hosting and launch, and on 6 December 2026 a visual update requested by the student (dark theme FR-11, stats strip, bento cards, animated background, larger footer) with no change of content or required markers.
 
 What changed after each teacher supervision checkpoint: see `08_checkpoints.md`. No checkpoint has been recorded yet, so no change is attributed to one.

@@ -30,5 +30,10 @@ No server, database or cookies. Only the language code is kept in `localStorage`
 | D-04 | No authentication and no forms | Login for private photos, contact form | Smaller attack surface and no secrets to protect; no private area and contact only by email |
 | D-05 | System fonts, no CSS framework | Bootstrap or Tailwind, web fonts | No external requests, less weight and no licence tracking; less ready-made styling |
 
+## Visual update (6 December 2026)
+At the student's request, public design collections were browsed for ideas: recent.design (card-grid layout and rich dark visuals), beUI (confident large headline, theme toggle, small hover interactions) and footer.design (large typographic footers). Only general ideas were used; no text, image, icon, code or layout was copied, and nothing from these sites is loaded by the page.
+Changes: sticky glass header with a scroll progress bar and the current section marked in the menu; larger headline and an animated gradient background with a slowly turning geometric ornament; skill chips and a stats strip whose numbers come from `data.js`; card grid with a featured first project and a soft light that follows the pointer; a large footer wordmark and a back-to-top link; a dark theme that follows the system setting and a theme button. All motion stops with `prefers-reduced-motion`.
+Decision D-06: the theme choice is not stored, only the system setting is read, so the site still stores nothing but the language code (the privacy statement stays true); the trade-off is that the button choice is lost on reload.
+
 ## Reused components
 None are shipped. Development-only tools (Playwright, axe-core, Mermaid CLI) and their licences are listed in `LICENSES.md`.

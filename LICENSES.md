@@ -13,3 +13,4 @@ Nothing below is copied into the website files in `src/`. The site itself has no
 | axe-core 4.14.1 (development only) | https://github.com/dequelabs/axe-core | Deque Systems | MPL-2.0 |
 | @mermaid-js/mermaid-cli 12.2.0 (development only, diagram images) | https://github.com/mermaid-js/mermaid-cli | Mermaid contributors | MIT |
 | Public GitHub repositories linked from the site | https://github.com/Bagdar-Nurlanzhan | Nurlanzhan Bagdar | per repository |
+| Design inspiration (ideas only, nothing copied or loaded): recent.design, beUI (beui.dev), footer.design | Public websites visited on 6 December 2026 | their authors | not applicable (no asset, code or text reused) |
