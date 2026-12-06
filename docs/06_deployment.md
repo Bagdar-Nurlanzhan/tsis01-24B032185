@@ -12,7 +12,7 @@ https://24b032185.freedev.app/ (HTTPS). The site is the content of `src/`, uploa
 `v1.0` (full commit SHA is in the submission form and in `submission/04_Demo.txt`). The tag is created after the last commit; no file changes after it.
 
 ## Launch date
-5 December 2026 (first upload 07:20, corrected `.htaccess` upload 07:25 server time). On 6 December 2026 the visual update (dark theme, stats strip, bento cards, animated header and footer; see `03_design.md`) was uploaded the same way (09:45 server time) and the whole suite was run again on the public site.
+5 December 2026 (first upload 07:20, corrected `.htaccess` upload 07:25 server time). On 6 December 2026 the visual update (dark theme, stats strip, bento cards, animated header and footer; see `03_design.md`) was uploaded the same way (09:45 server time) and the whole suite was run again on the public site. On the same day the completed-subjects list was replaced by the student's official course list (19 subjects) and uploaded again (10:16 server time); the suite was run again on the public site: 36 of 37.
 
 ## Screenshots
 Hosted site, taken by the automated run on the public URL: `evidence/shots/deployed-kk-desktop.png`, `deployed-ru-desktop.png`, `deployed-en-desktop.png`, `deployed-kk-mobile.png`, `deployed-ru-mobile.png`, `deployed-en-mobile.png`, `deployed-mobile-menu.png`, `deployed-404.png`, `deployed-kk-letters.png`.
@@ -20,7 +20,7 @@ Hosted site, taken by the automated run on the public URL: `evidence/shots/deplo
 ![Public site in Kazakh, desktop](evidence/shots/deployed-kk-desktop.png)
 
 ## Checks on hosted site
-- Suite: the same browser checks as locally, run against the public URL (`evidence/test-run-deployed-3.txt`, `evidence/test-results-deployed.json`): **36 of 37 passed**. They cover every language, navigation, links, assets, the mobile menu at 375 px, accessibility, privacy, 404 page and response headers.
+- Suite: the same browser checks as locally, run against the public URL (`evidence/test-run-deployed-4.txt`, `evidence/test-results-deployed.json`): **36 of 37 passed**. They cover every language, navigation, links, assets, the mobile menu at 375 px, accessibility, privacy, 404 page and response headers.
 - First public run (`evidence/test-run-deployed-1.txt`): 28 of 34 passed. Causes and corrections:
   - the host answers a first visit with its own JavaScript browser check and appends `?i=1` to the address; tests that used plain HTTP requests received that check page instead of the site (CSP, content scan, headers) → the checks now run inside the browser;
   - the host sets its own `__test` cookie for that check; the site itself sets no cookie → the cookie test ignores that cookie;
