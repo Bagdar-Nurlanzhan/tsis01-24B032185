@@ -13,3 +13,6 @@ Tasks (tick PASS or FAIL, and write what you saw):
 6. Find the contact email. Is it easy to find? Is anything personal shown that should not be (phone, address)? ______
 7. Reload the page after choosing a language. Is the language kept? ______
 8. Anything that was confusing, broken or too small to read? ______
+
+## Outcome
+The tester gave only overall feedback (see `docs/04_testing.md`, section Manual test result); this sheet was not filled in task by task.

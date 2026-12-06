@@ -36,7 +36,7 @@ No external photograph, icon, certificate or font is used, so no third-party con
 | Names of other people | omitted | the manual tester is named only with consent (see `04_testing.md`) |
 
 ## Permissions
-No photograph or information about another person is published on the website. A manual tester is mentioned in the repository only by first name and only with their agreement.
+No photograph or information about another person is published on the website. The manual tester (Bekezhan) is mentioned in the repository only by first name; the student confirmed that he agreed.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 | Risk | Assessment | Mitigation |

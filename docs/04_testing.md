@@ -31,4 +31,8 @@ A person other than the author must test the public site. Test sheet: `evidence/
 - **Backup of source files:** the full source and history are in the public GitHub repository, tagged `v1.0`, and the same files are on the student's computer. Release archive: the tag on GitHub can be downloaded as a ZIP.
 
 ## Manual test result
-(pending: to be completed from the tester's real answers)
+- **Tester:** Bekezhan (first name only; he agreed to be named in the repository, as told by the student).
+- **When and what he saw:** on 6 December 2026 he looked at the public site; he saw both the earlier version and the new design of 6 December (device and browser were not recorded).
+- **What he said** (relayed by the student, not written by the tester himself): about the earlier version, the design could be nicer, and he suggested a list of design resources (ideas from it were used in the visual update, see `docs/03_design.md`); about the new version, everything was fine. He reported no other problems: no wrong Kazakh text, no menu problem on the phone, nothing that did not open.
+- **What was not recorded:** he did not report the eight tasks of `evidence/manual-test-sheet.md` one by one, so no task is marked PASS or FAIL individually. The conclusion "no defects reported by the tester" comes only from his overall remarks.
+- **Defects and corrections from it:** none reported against the new version; the design remark led to the visual update (commit 48335cb) before the final release.
